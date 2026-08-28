@@ -1,0 +1,88 @@
+/* Variables de color estilo iOS */
+:root {
+    --color-fondo: #F2F2F7;
+    --color-tarjeta: #FFFFFF;
+    --color-primario: #007AFF;
+    --color-texto: #1C1C1E;
+    --color-borde: #E5E5EA;
+}
+
+/* Reseteo básico y tipografía */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+main {
+    width: 100%;
+    max-width: 400px; /* Ancho típico de un móvil */
+}
+
+h1 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* Estilos de las tarjetas (Secciones) */
+section {
+    background-color: var(--color-tarjeta);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+/* Estilos del Formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: #FAFAFA;
+}
+
+/* Botón estilo iOS */
+button {
+    background-color: var(--color-primario);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+button:active {
+    opacity: 0.8;
+}
+
+/* Lista de movimientos */
+ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}

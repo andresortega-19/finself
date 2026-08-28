@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Gastos</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Conexión al archivo de manifiesto -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Configuración específica para la pantalla de inicio de iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Mis Gastos">
+
+    <!-- Enlace al icono de la aplicación -->
+    <link rel="apple-touch-icon" href="icono.png">
+</head>
+<body>
+    <main>
+        <h1>Mi Control de Gastos</h1>
+
+        <section id="formulario-registro">
+            <h2>Añadir Movimiento</h2>
+            <form id="form-movimiento">
+                <label for="tipo">Tipo:</label>
+                <select id="tipo">
+                    <option value="gasto">Gasto</option>
+                    <option value="ingreso">Ingreso</option>
+                </select>
+
+                <label for="cantidad">Cantidad (€):</label>
+                <input type="number" id="cantidad" step="0.01" placeholder="0.00" required>
+
+                <label for="meses">Meses a prorratear (1 = pago único):</label>
+                <input type="number" id="meses" value="1" min="1" required>
+
+                <label for="descripcion">Descripción:</label>
+                <input type="text" id="descripcion" placeholder="Ej. Cena con amigos, recibo luz..." required>
+
+                <label for="fecha">Fecha del movimiento:</label>
+                <input type="date" id="fecha" required>
+
+                <label for="categoria">Categoría principal:</label>
+                <select id="categoria"></select>
+
+                <label for="subcategoria">Subcategoría:</label>
+                <select id="subcategoria"></select>
+
+                <label for="metodo-pago">Método de pago:</label>
+                <select id="metodo-pago"></select>
+
+                <button type="submit">Guardar Movimiento</button>
+            </form>
+        </section>
+
+        <button id="btn-sincronizar" type="button" style="background-color: #34C759; margin-bottom: 20px;">
+            🔄 Cargar desde Excel
+        </button>
+
+        <section id="resumen">
+            <h2>Últimos Movimientos</h2>
+            <ul id="lista-movimientos">
+                <!-- JavaScript inyectará los gastos aquí -->
+            </ul>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

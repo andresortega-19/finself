@@ -1,0 +1,16 @@
+{
+  "name": "Control de Gastos",
+  "short_name": "Gastos",
+  "description": "Registro rápido de finanzas personales",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#333333",
+  "icons": [
+    {
+      "src": "icono.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
