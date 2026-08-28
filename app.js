@@ -91,14 +91,14 @@ let misAjustes = JSON.parse(localStorage.getItem("ajustesApp")) || {
     categoriasGasto: {
         "Alimentación": ["Supermercado", "Restaurantes", "Cafetería"],
         "Vivienda": ["Alquiler", "Luz", "Agua"],
-        "Transporte": ["Gasolina", "Metro"]
+        "Ocio": ["Copas", "Cervezas", "Entrada", "Refrescos"],
+        "Transporte": ["Gasolina", "Metro", "Renfe", "Alsa", "Avion", "Otros"]
     },
     categoriasIngreso: {
         "Salario": ["Nómina mensual", "Paga extra"],
-        "Inversión": ["Dividendos", "Venta acciones"],
         "Propina": ["Abuela", "Padres"]
     },
-    metodosPago: ["Tarjeta", "Cuenta Bancaria", "Efectivo","//INGRESO//"]
+    metodosPago: ["Tarjeta Cajamar", "EdenRed", "Tarjeta padres", "Cuenta Cajamar", "Efectivo","//INGRESO//"]
 };
 
 // 7. ALGORITMO DE POBLACIÓN Y DEPENDENCIA DE MENÚS
