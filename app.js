@@ -94,6 +94,7 @@ let misAjustes = JSON.parse(localStorage.getItem("ajustesApp")) || {
         "Vivienda": ["Alquiler", "Luz", "Agua"],
         "Deporte": ["Gimnasio", "Suplementos", "PadelTenis"],
         "Transporte": ["Gasolina", "Metro", "Renfe", "Alsa", "Avion", "Otros"],
+        "Regalos": ["Regalos", "Invitar copas", "Invitar cerveza", "Invitar comida"],
         "Otros": ["Otros"]
     },
     categoriasIngreso: {
