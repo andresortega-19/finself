@@ -90,12 +90,13 @@ mostrarMovimientos();
 let misAjustes = JSON.parse(localStorage.getItem("ajustesApp")) || {
     categoriasGasto: {
         "Alimentación": ["Supermercado", "Restaurantes", "Cafetería"],
-        "Ocio": ["Copas", "Cervezas", "Entrada", "Refrescos"],
+        "Ocio": ["Copas", "Cervezas", "Entrada", "Taxi", "Refrescos"],
         "Vivienda": ["Alquiler", "Luz", "Agua"],
-        "Deporte": ["Gimnasio", "Suplementos", "PadelTenis"],
+        "Deporte": ["Gimnasio", "Suplementos", "PadelTenis", "Ropa/Zapatillas"],
         "Transporte": ["Gasolina", "Metro", "Renfe", "Alsa", "Avion", "Otros"],
+        "Utilidades": ["Muebles", "Decoracion", "Tecnología", "Ropa", "Zapatillas"],
         "Regalos": ["Regalos", "Invitar copas", "Invitar cerveza", "Invitar comida"],
-        "Otros": ["Otros"]
+        "Otros": ["Otros", "Apuestas"]
     },
     categoriasIngreso: {
         "Salario": ["Nómina mensual", "Paga extra"],
