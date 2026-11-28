@@ -5,14 +5,35 @@ let movimientos = JSON.parse(localStorage.getItem("misMovimientos")) || [];
 const formulario = document.getElementById("form-movimiento");
 const listaUI = document.getElementById("lista-movimientos");
 
-// 3. ALGORITMO DE GUARDADO: Qué pasa al pulsar "Guardar Movimiento"
-// Pega aquí la URL larga que te dio Google Apps Script
+// URL del Apps Script. Puede ser pública: sin la clave, el script rechaza todo.
 const URL_NUBE = "https://script.google.com/macros/s/AKfycbzZVzxbEfjZVPkVVc0GGsu00lf4oxHJxRllcv9KzowD03USgq7bMWIUqduZIk3JzPlaMw/exec";
+
+// CLAVE DE ACCESO: se pide una vez y se guarda solo en este móvil (nunca en el código)
+function obtenerClave() {
+    let clave = localStorage.getItem("claveNube");
+    if (!clave) {
+        clave = (prompt("Introduce la clave de acceso a la nube:") || "").trim();
+        if (clave) localStorage.setItem("claveNube", clave);
+    }
+    return clave;
+}
+
+// Si el script responde "no autorizado", borramos la clave para que se vuelva a pedir
+function comprobarRespuesta(datos) {
+    if (datos && datos.error === "no autorizado") {
+        localStorage.removeItem("claveNube");
+        throw new Error("Clave incorrecta");
+    }
+    return datos;
+}
 
 // 3. ALGORITMO DE GUARDADO EN LA NUBE Y LOCAL (CON PRORRATEO)
 formulario.addEventListener("submit", async function(evento) {
     evento.preventDefault();
-    
+
+    const clave = obtenerClave();
+    if (!clave) return;
+
     const botonGuardar = formulario.querySelector("button");
     botonGuardar.textContent = "Enviando a la nube...";
 
@@ -42,23 +63,27 @@ formulario.addEventListener("submit", async function(evento) {
     }
 
     // 3. Guardado local de todas las cuotas generadas
-    movimientos.push(...movimientosGenerados);
+    // Solo guardamos en el móvil los últimos 10, igual que los que devuelve la nube
+    movimientos = movimientos.concat(movimientosGenerados).slice(-10);
     localStorage.setItem("misMovimientos", JSON.stringify(movimientos));
 
     // 4. Envío múltiple a la nube
     try {
         for (let mov of movimientosGenerados) {
-            await fetch(URL_NUBE, { 
-                method: "POST", 
-                body: JSON.stringify(mov) 
+            const respuesta = await fetch(URL_NUBE, {
+                method: "POST",
+                body: JSON.stringify({ ...mov, token: clave })
             });
+            comprobarRespuesta(await respuesta.json());
         }
         formulario.reset();
         document.getElementById("meses").value = 1; // Reseteamos el campo a 1 mes por defecto
         mostrarMovimientos();
     } catch (error) {
         console.error("Error de conexión:", error);
-        alert("No se pudo conectar con la base de datos.");
+        alert(error.message === "Clave incorrecta"
+            ? "Clave incorrecta. Vuelve a intentarlo e introdúcela de nuevo."
+            : "No se pudo conectar con la base de datos.");
     } finally {
         botonGuardar.textContent = "Guardar Movimiento";
     }
@@ -69,20 +94,23 @@ function mostrarMovimientos() {
     // Primero borramos la lista visual para no duplicar datos
     listaUI.innerHTML = "";
 
-    // Recorremos nuestra lista de datos y creamos un elemento HTML por cada uno
-    movimientos.forEach(function(mov) {
+    // Recorremos la lista del más reciente al más antiguo
+    movimientos.slice().reverse().forEach(function(mov) {
         const elementoLista = document.createElement("li");
         
         // Formateamos el texto dependiendo de si es ingreso (+) o gasto (-)
         const signo = mov.tipo === "gasto" ? "-" : "+";
-        elementoLista.textContent = `${signo}${mov.cantidad}€ | ${mov.categoria} (${mov.metodoPago})`;
+        elementoLista.textContent = `${mov.fecha} | ${signo}${mov.cantidad}€ | ${mov.descripcion} | ${mov.categoria} (${mov.metodoPago})`;
         
         // Añadimos el elemento a la pantalla
         listaUI.appendChild(elementoLista);
     });
 }
 
-// 5. ARRANQUE: Mostrar los movimientos almacenados al abrir la app
+// 5. ARRANQUE: Recortamos datos antiguos (versiones previas guardaban todo) y mostramos
+movimientos = movimientos.slice(-10);
+localStorage.setItem("misMovimientos", JSON.stringify(movimientos));
+// Mostrar los movimientos almacenados al abrir la app
 mostrarMovimientos();
 
 
@@ -142,12 +170,15 @@ cargarMenus();
 const botonSincronizar = document.getElementById("btn-sincronizar");
 
 botonSincronizar.addEventListener("click", async function() {
+    const clave = obtenerClave();
+    if (!clave) return;
+
     botonSincronizar.textContent = "Cargando...";
 
     try {
         // Ejecutamos una petición de lectura (GET) a tu URL secreta
-        const respuesta = await fetch(URL_NUBE);
-        const datosNube = await respuesta.json();
+        const respuesta = await fetch(URL_NUBE + "?token=" + encodeURIComponent(clave));
+        const datosNube = comprobarRespuesta(await respuesta.json());
 
         // Actualizamos la variable principal y el localStorage
         movimientos = datosNube;
@@ -158,8 +189,10 @@ botonSincronizar.addEventListener("click", async function() {
 
     } catch (error) {
         console.error("Error al descargar:", error);
-        alert("Fallo de conexión con la nube.");
+        alert(error.message === "Clave incorrecta"
+            ? "Clave incorrecta. Vuelve a intentarlo e introdúcela de nuevo."
+            : "Fallo de conexión con la nube.");
     } finally {
-        botonSincronizar.textContent = "🔄 Cargar desde Excel";
+        botonSincronizar.textContent = "🔄 Ver últimos 10 del Excel";
     }
 });
