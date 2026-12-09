@@ -183,7 +183,7 @@ botonSincronizar.addEventListener("click", async function() {
         const datosNube = comprobarRespuesta(await respuesta.json());
 
         // Actualizamos la variable principal y el localStorage
-        movimientos = datosNube;
+        movimientos = datosNube.slice(-10);
         localStorage.setItem("misMovimientos", JSON.stringify(movimientos));
 
         // Refrescamos la pantalla para mostrar los datos recién bajados
