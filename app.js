@@ -119,7 +119,7 @@ let misAjustes = JSON.parse(localStorage.getItem("ajustesApp")) || {
     categoriasGasto: {
         "Alimentación": ["Supermercado", "Restaurantes", "Cafetería"],
         "Ocio": ["Copas", "Cervezas", "Entrada", "Taxi", "Refrescos"],
-        "Vivienda": ["Alquiler", "Luz", "Agua"],
+        "Vivienda": ["Alquiler", "Garaje", "Luz", "Agua", "Wifi", "Compras comunes"],
         "Deporte": ["Gimnasio", "Suplementos", "PadelTenis", "Ropa/Zapatillas"],
         "Transporte": ["Gasolina", "Metro", "Renfe", "Alsa", "Avion", "Otros"],
         "Utilidades": ["Muebles", "Decoracion", "Tecnología", "Ropa", "Zapatillas"],
@@ -130,10 +130,11 @@ let misAjustes = JSON.parse(localStorage.getItem("ajustesApp")) || {
         "Otros": ["Otros", "Apuestas"]
     },
     categoriasIngreso: {
-        "Salario": ["Nómina mensual", "Paga extra"],
-        "Propina": ["Abuela", "Padres"]
+        "Salario": ["Nómina mensual", "Tarjeta Restaurante", "Tarjeta Transporte", "Paga extra"],
+        "Propina": ["Abuela", "Padres"],
+        "Promociones": ["BBVA Nomina"]
     },
-    metodosPago: ["Tarjeta Cajamar", "EdenRed", "Tarjeta padres", "Cuenta Cajamar", "Efectivo","//INGRESO//"]
+    metodosPago: ["Banco", "EdenRed", "Tarjeta padres", "Efectivo", "//INGRESO//"]
 };
 
 // 7. ALGORITMO DE POBLACIÓN Y DEPENDENCIA DE MENÚS
